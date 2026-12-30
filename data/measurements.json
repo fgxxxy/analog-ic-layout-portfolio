@@ -1,0 +1,38 @@
+{
+  "opamp_trim_comparison": {
+    "process": "180 nm",
+    "drc_checks": 404,
+    "drc_violations": 0,
+    "lvs_result": "match under the selected device configuration",
+    "m2_segments_trimmed": 14,
+    "m2_ends_trimmed": 23,
+    "m2_length_removed_um": 108.55,
+    "test_conditions": {
+      "corner": "TT",
+      "temperature_c": 25,
+      "vdd_v": 1.8,
+      "input_common_mode_v": 0.9,
+      "load_pf": 1,
+      "feedback": "unity",
+      "operating_point": "bias established"
+    },
+    "before": {"phase_margin_deg": 26.23, "gain_margin_db": 4.97, "loop_crossover_mhz": 140.25},
+    "after": {"phase_margin_deg": 26.41, "gain_margin_db": 4.99, "loop_crossover_mhz": 141.14}
+  },
+  "opamp_startup_earlier_snapshot": {
+    "vdd_v": 1.8,
+    "load_pf": 1,
+    "supply_ramps_us": [0.1, 1, 10],
+    "observation_windows_us": [2, 5, 20],
+    "normal_bias_established": [false, false, false]
+  },
+  "current_sink_original_interface": {
+    "drc_checks": 404,
+    "drc_violations": 0,
+    "lvs_matched_ports": 6,
+    "lvs_matched_reduced_nets": 17,
+    "model": "layout-extracted device netlist without interconnect RC",
+    "test_conditions": {"corner": "TT", "temperature_c": 27, "vdd_v": 1.8, "vref_v": 1, "output_v": 1},
+    "output_currents_ua": {"5_uA_port": 5.008, "10_uA_port": 10.016, "shared_output_port": 35.054}
+  }
+}
