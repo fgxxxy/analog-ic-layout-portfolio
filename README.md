@@ -1,7 +1,3 @@
-[opamp.gds](opamp.gds)
+[opamp.zip](https://fgxxxy.github.io/analog-ic-layout-portfolio/opamp.zip)
 
-[![opamp](opamp.png)](opamp.png)
-
-[CurrentSink.gds](CurrentSink.gds)
-
-[![Current Sink](CurrentSink.png)](CurrentSink.png)
+[CurrentSink.zip](https://fgxxxy.github.io/analog-ic-layout-portfolio/CurrentSink.zip)
