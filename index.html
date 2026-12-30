@@ -1,147 +1,26 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="模拟 IC 版图作品集。两项 180 nm 工艺案例，覆盖 Virtuoso、Calibre DRC/LVS、xRC 寄生提取与 Spectre 仿真。">
-  <title>模拟 IC 版图与验证作品集</title>
-  <link rel="stylesheet" href="site.css">
-</head>
-<body>
-  <a class="skip" href="#main">跳到正文</a>
-  <header class="top">
-    <nav class="wrap nav" aria-label="主导航">
-      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true"></span> IC 版图作品集</a>
-      <a href="#opamp">运放版图</a>
-      <a href="#current-sink">Current Sink</a>
-      <a class="repo" href="https://github.com/fgxxxy/analog-ic-layout-portfolio">GitHub ↗</a>
-    </nav>
-  </header>
-  <main id="main">
-    <div class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">ANALOG IC LAYOUT PORTFOLIO</p>
-          <h1>模拟 IC 版图<br>与验证作品集</h1>
-          <p class="lede">两项 SMIC 180 nm 实践，记录版图实现、物理验证，以及怎样用仿真解释实际结果。</p>
-          <div class="tags" aria-label="工具和工艺">
-            <span>Cadence Virtuoso</span><span>Calibre DRC / LVS</span><span>xRC PEX</span><span>Spectre</span>
-          </div>
-        </div>
-        <div class="overview" aria-label="阅读项目">
-          <a href="#opamp"><span class="num">01</span><span><strong>运算放大器</strong><small>M2 走线整理 · 寄生后仿真</small></span><span aria-hidden="true">↘</span></a>
-          <a href="#current-sink"><span class="num">02</span><span><strong>多支路电流下拉源</strong><small>级联电流镜 · 输出电流核对</small></span><span aria-hidden="true">↘</span></a>
-        </div>
-      </div>
-    </div>
-
-    <section class="case wrap" id="opamp" aria-labelledby="opamp-title">
-      <header class="case-head">
-        <p class="eyebrow">01 / OPERATIONAL AMPLIFIER</p>
-        <h2 id="opamp-title">运算放大器版图与寄生后仿真</h2>
-        <p>在 Virtuoso 中完成版图绘制。整理过孔后的冗余 M2 线尾，并以同一测试条件比较修改前后的环路响应。</p>
-      </header>
-      <dl class="metrics">
-        <div><dt>减少 M2 线长</dt><dd>108.55 <span>µm</span></dd></div>
-        <div><dt>裁短的 M2 端头</dt><dd>23 <span>处</span></dd></div>
-        <div><dt>404 项 DRC 检查</dt><dd>0 <span>处违规</span></dd></div>
-        <div><dt>LVS</dt><dd class="text-stat">一致</dd></div>
-      </dl>
-      <div class="two-column">
-        <figure>
-          <img src="assets/opamp-trim.svg" alt="过孔后的冗余 M2 线尾在不影响保护区域的情况下被裁短的原理示意">
-          <figcaption>M2 走线整理原理示意，使用示例几何。</figcaption>
-        </figure>
-        <div class="panel">
-          <h3>实现与验证</h3>
-          <ol>
-            <li>核对阱区连接、端口识别和金属间距，确认需要保留的过孔、搭接和有效连接。</li>
-            <li>在副本上修整 14 条 M2 线段，保留器件、过孔和端口的位置。整理前后逐层对照，几何变化仅出现在 M2。</li>
-            <li>在匹配的器件选项下通过 Calibre DRC/LVS。使用 Calibre xRC 提取分布式 RC 和耦合电容，通过 Spectre STB 比较环路响应。</li>
-          </ol>
-        </div>
-      </div>
-      <div class="two-column verification">
-        <div>
-          <h3>走线整理前后</h3>
-          <p class="muted">TT，25 °C，1.8 V 供电，0.9 V 输入，1 pF 外接负载，单位增益反馈。两个版本均在已建立偏置的工作点验证。</p>
-          <div class="table-wrap"><table>
-            <thead><tr><th scope="col">指标</th><th scope="col">整理前</th><th scope="col">整理后</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">相位裕度</th><td>26.23°</td><td>26.41°</td></tr>
-              <tr><th scope="row">增益裕度</th><td>4.97 dB</td><td>4.99 dB</td></tr>
-              <tr><th scope="row">环路 0 dB 交越频率</th><td>140.25 MHz</td><td>141.14 MHz</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <aside class="note">
-          <h3>测试发现与范围</h3>
-          <p>整理前后的环路指标变化很小，整理后的相位裕度仍约为 26.4°。另一次使用此前提取版图的测试中，100 ns、1 µs 和 10 µs 无辅助上电斜坡均未在对应观察窗口内建立正常偏置。</p>
-          <p>启动行为与补偿仍需进一步验证。这里的频率是<strong>环路交越频率</strong>，结果限于记录的负载、工艺角及工作点。</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="case wrap" id="current-sink" aria-labelledby="sink-title">
-      <header class="case-head">
-        <p class="eyebrow">02 / MULTI-BRANCH CURRENT SINK</p>
-        <h2 id="sink-title">多支路电流下拉源版图</h2>
-        <p>依据给定原理图实现级联 NMOS 电流镜版图。核查各支路与地网的连接，并用提取的器件网表解释公共输出端的电流。</p>
-      </header>
-      <dl class="metrics">
-        <div><dt>DRC 违规</dt><dd>0 <span>/ 404 项</span></dd></div>
-        <div><dt>LVS 匹配端口</dt><dd>6 <span>个</span></dd></div>
-        <div><dt>LVS 匹配归约网络</dt><dd>17 <span>条</span></dd></div>
-        <div><dt>两路输出核对</dt><dd class="text-stat">5 / 10 <span>µA</span></dd></div>
-      </dl>
-      <div class="two-column">
-        <figure>
-          <img src="assets/current-sink.svg" alt="两个独立支路在同一输出节点汇流的抽象网络示意">
-          <figcaption>公共输出与两条内部支路的关系示意。</figcaption>
-        </figure>
-        <div class="panel">
-          <h3>实现与验证</h3>
-          <ol>
-            <li>绘制参考和输出支路，完成公共偏置与地网布线，按给定原理图保留边缘器件。</li>
-            <li>用网络高亮区分不同支路的内部节点，跟踪输出端连接。Calibre LVS 匹配 6 个端口及 17 条归约后网络。</li>
-            <li>在 TT、27 °C、1.8 V 供电，参考电压和被测输出电压均为 1.0 V 的条件下进行器件提取网表的 DC 仿真。</li>
-          </ol>
-        </div>
-      </div>
-      <div class="two-column verification">
-        <div>
-          <h3>原版接口的 DC 结果</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th scope="col">输出端</th><th scope="col">仿真电流</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">5 µA 输出端</th><td>5.008 µA</td></tr>
-              <tr><th scope="row">10 µA 输出端</th><td>10.016 µA</td></tr>
-              <tr><th scope="row">两支路共用输出端</th><td>35.054 µA</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <aside class="note">
-          <h3>连接排查与范围</h3>
-          <p>公共输出端累计了两条支路的电流，版图连接与原理图一致。拆分输出仅用于独立副本排查，原版接口保持不变。</p>
-          <p>DC 数据来自器件提取网表，未加入互连寄生 RC。电流结果只覆盖列出的标称工作点。</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="open-source" aria-labelledby="source-title">
-      <div class="wrap source-inner">
-        <div>
-          <p class="eyebrow">PUBLIC MATERIALS</p>
-          <h2 id="source-title">公开材料与可运行示例</h2>
-          <p>仓库提供项目总结、汇总数据、自绘示意图和独立编写的线尾裁短示例。教学示例使用合成坐标，Python 标准库即可运行。原始 GDS、原理图、商业 PDK、工艺规则和仿真网表留在本地。</p>
-        </div>
-        <div class="actions">
-          <a href="https://github.com/fgxxxy/analog-ic-layout-portfolio">仓库与运行说明 ↗</a>
-          <a href="data/measurements.json">查看汇总数据 ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap footer">模拟 IC 版图作品集 <a href="#main">回到顶部 ↑</a></footer>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>opamp · Current Sink</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#fff;font:16px system-ui,sans-serif}
+main{width:min(1480px,96%);margin:auto;padding:0 0 4rem}
+section{padding:1.1rem 0 2.2rem;scroll-margin-top:0}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem}
+h2{font-size:1.2rem;margin:0;font-weight:600}
+a{color:#bcd9ff;text-underline-offset:.22em}
+img{display:block;width:100%;height:auto;object-fit:contain;max-height:calc(100svh - 5rem);background:#000}
+</style>
+<main>
+<section id="opamp">
+<header><h2>opamp</h2><a href="opamp.gds" download>opamp.gds ↓</a></header>
+<a href="opamp.png"><img src="opamp.png" alt="opamp"></a>
+</section>
+<section id="current-sink">
+<header><h2>Current Sink</h2><a href="CurrentSink.gds" download>CurrentSink.gds ↓</a></header>
+<a href="CurrentSink.png"><img src="CurrentSink.png" alt="Current Sink"></a>
+</section>
+</main>
 </html>
